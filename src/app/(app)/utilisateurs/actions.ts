@@ -70,6 +70,8 @@ export async function basculerActivation(formData: FormData): Promise<void> {
 
   const profil = await getProfilCourant();
   if (!estAdmin(profil)) return;
+  // Un admin ne peut pas se désactiver lui-même (il perdrait ses droits).
+  if (profil?.id === id) return;
 
   const supabase = await createClient();
   await supabase.from("profiles").update({ actif: !actif }).eq("id", id);
